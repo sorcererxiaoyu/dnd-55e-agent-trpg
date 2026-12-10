@@ -1,0 +1,145 @@
+{
+  "ruleset": "D&D 2024 (5.5e)",
+  "abilities": ["STR", "DEX", "CON", "INT", "WIS", "CHA"],
+  "standard_array": [15, 14, 13, 12, 10, 8],
+  "point_buy": {
+    "budget": 27,
+    "min_score": 8,
+    "max_score": 15,
+    "costs": {"8": 0, "9": 1, "10": 2, "11": 3, "12": 4, "13": 5, "14": 7, "15": 9}
+  },
+  "proficiency_bonus_by_level": {
+    "1": 2, "2": 2, "3": 2, "4": 2,
+    "5": 3, "6": 3, "7": 3, "8": 3,
+    "9": 4, "10": 4, "11": 4, "12": 4,
+    "13": 5, "14": 5, "15": 5, "16": 5,
+    "17": 6, "18": 6, "19": 6, "20": 6
+  },
+  "species": {
+    "human": {"name_zh": "人類", "size": "Medium", "speed_ft": 30, "darkvision_ft": 0, "extra_origin_feat": 1, "hp_per_level_bonus": 0, "traits": ["資源豐富（每日長休獲英雄激勵）", "多才多藝（額外 1 項技能熟練）", "額外 1 個起源專長"]},
+    "elf": {"name_zh": "精靈", "size": "Medium", "speed_ft": 30, "darkvision_ft": 60, "extra_origin_feat": 0, "hp_per_level_bonus": 0, "traits": ["黑暗視覺 60 呎", "精類血統（抗魅惑）", "冥想（4 小時長休）", "精靈血脈（高／木／卓爾天生法術）", "敏銳感官"]},
+    "dwarf": {"name_zh": "矮人", "size": "Medium", "speed_ft": 30, "darkvision_ft": 120, "extra_origin_feat": 0, "hp_per_level_bonus": 1, "traits": ["黑暗視覺 120 呎（2024 版）", "毒素抗性與中毒豁免優勢", "矮人堅韌（每級最大 HP +1）", "石頭感應（附贈動作震動感知 60 呎）"]},
+    "halfling": {"name_zh": "半身人", "size": "Small", "speed_ft": 30, "darkvision_ft": 0, "extra_origin_feat": 0, "hp_per_level_bonus": 0, "traits": ["勇敢（抗恐慌豁免優勢）", "靈活（可穿過大型以上生物空間）", "幸運（d20 擲出 1 可重骰）", "天生匿蹤"]},
+    "dragonborn": {"name_zh": "龍裔", "size": "Medium", "speed_ft": 30, "darkvision_ft": 60, "extra_origin_feat": 0, "hp_per_level_bonus": 0, "traits": ["黑暗視覺 60 呎", "龍族血統對應元素抗性", "吐息武器（可替代單次攻擊）", "5 級龍族飛翼（每長休 1 次 10 分鐘飛行）"]},
+    "gnome": {"name_zh": "侏儒", "size": "Small", "speed_ft": 30, "darkvision_ft": 60, "extra_origin_feat": 0, "hp_per_level_bonus": 0, "traits": ["黑暗視覺 60 呎", "侏儒狡黠（智／感／魅豁免具優勢）", "森林／岩石侏儒天生戲法與特性"]},
+    "tiefling": {"name_zh": "提夫林", "size": "Medium", "speed_ft": 30, "darkvision_ft": 60, "extra_origin_feat": 0, "hp_per_level_bonus": 0, "traits": ["黑暗視覺 60 呎", "邪魔傳承（深淵／冥界／地獄對應抗性與天生法術）", "異界臨在（奇術戲法）"]},
+    "orc": {"name_zh": "獸人", "size": "Medium", "speed_ft": 30, "darkvision_ft": 120, "extra_origin_feat": 0, "hp_per_level_bonus": 0, "traits": ["黑暗視覺 120 呎", "腎上腺素衝刺（附贈疾走＋臨時 HP）", "頑強不屈（每長休 1 次降至 0 HP 鎖 1 HP）"]},
+    "goliath": {"name_zh": "歌利亞", "size": "Medium", "speed_ft": 35, "darkvision_ft": 0, "extra_origin_feat": 0, "hp_per_level_bonus": 0, "traits": ["速度 35 呎", "巨人血脈（雲／火／霜／丘／石／風暴）", "強壯體格（載重與抗擒抱強化）", "5 級巨化（變大型 10 分鐘）"]},
+    "aasimar": {"name_zh": "阿斯莫", "size": "Medium", "speed_ft": 30, "darkvision_ft": 60, "extra_origin_feat": 0, "hp_per_level_bonus": 0, "traits": ["黑暗視覺 60 呎", "天界抗性（光耀與暗蝕抗性）", "治療之手", "光亮術戲法", "3 級天界啟示"]}
+  },
+  "origin_feats": {
+    "alert": {"name_zh": "警覺 (Alert)", "hp_per_level_bonus": 0, "summary": "先攻加值加上熟練加值 PB；擲先攻後可與一名自願盟友互換先攻順位。"},
+    "crafter": {"name_zh": "工匠 (Crafter)", "hp_per_level_bonus": 0, "summary": "獲得 3 項工藝工具熟練、購買非魔法裝備享 8 折、長休後可速製臨時工具物品。"},
+    "healer": {"name_zh": "治療師 (Healer)", "hp_per_level_bonus": 0, "summary": "以醫療包動作替目標耗 1 顆生命骰回血（+PB）；治療骰出 1 可重骰。"},
+    "lucky": {"name_zh": "幸運 (Lucky)", "hp_per_level_bonus": 0, "summary": "每長休擁有等於熟練加值（PB）的幸運點，可為己方 d20 賦予優勢或令敵人攻擊劣勢。"},
+    "magic_initiate": {"name_zh": "魔法學徒 (Magic Initiate)", "hp_per_level_bonus": 0, "summary": "自牧師／德魯伊／法師列表習得 2 個戲法與 1 個 1 環法術（每日免費施展 1 次並可用法術位施放）。"},
+    "musician": {"name_zh": "樂師 (Musician)", "hp_per_level_bonus": 0, "summary": "獲得 3 種樂器熟練；短休／長休演奏後可賜予至多 PB 名盟友英雄激勵。"},
+    "savage_attacker": {"name_zh": "兇蠻打擊者 (Savage Attacker)", "hp_per_level_bonus": 0, "summary": "每回合一次，武器命中時可投擲兩次武器傷害骰並取較高值。"},
+    "skilled": {"name_zh": "熟練 (Skilled)", "hp_per_level_bonus": 0, "summary": "額外獲得任意 3 項技能或工具熟練。"},
+    "tavern_brawler": {"name_zh": "酒館鬥毆者 (Tavern Brawler)", "hp_per_level_bonus": 0, "summary": "徒手打擊傷害 1d4+力量（骰出 1 重骰）、熟練臨時武器、每回合一次命中推撞 5 呎。"},
+    "tough": {"name_zh": "健壯 (Tough)", "hp_per_level_bonus": 2, "summary": "每 1 角色等級（含 1 級，鎖定 20 級上限）額外增加 2 點最大生命值。"}
+  },
+  "backgrounds": {
+    "acolyte": {"name_zh": "侍僧", "ability_options": ["INT", "WIS", "CHA"], "origin_feat": "magic_initiate", "skills": ["insight", "religion"], "tool": "書法工具", "starting_gp": 50},
+    "artisan": {"name_zh": "工匠", "ability_options": ["STR", "DEX", "INT"], "origin_feat": "crafter", "skills": ["investigation", "persuasion"], "tool": "自選工藝工具", "starting_gp": 50},
+    "charlatan": {"name_zh": "詐欺師", "ability_options": ["DEX", "CON", "CHA"], "origin_feat": "skilled", "skills": ["deception", "sleight_of_hand"], "tool": "偽造工具", "starting_gp": 50},
+    "criminal": {"name_zh": "罪犯", "ability_options": ["DEX", "CON", "INT"], "origin_feat": "alert", "skills": ["sleight_of_hand", "stealth"], "tool": "盜賊工具", "starting_gp": 50},
+    "entertainer": {"name_zh": "藝人", "ability_options": ["STR", "DEX", "CHA"], "origin_feat": "musician", "skills": ["acrobatics", "performance"], "tool": "自選樂器", "starting_gp": 50},
+    "farmer": {"name_zh": "農夫", "ability_options": ["STR", "CON", "WIS"], "origin_feat": "tough", "skills": ["animal_handling", "nature"], "tool": "木匠工具", "starting_gp": 50},
+    "guard": {"name_zh": "衛兵", "ability_options": ["STR", "INT", "WIS"], "origin_feat": "alert", "skills": ["athletics", "perception"], "tool": "自選賭具", "starting_gp": 50},
+    "guide": {"name_zh": "嚮導", "ability_options": ["DEX", "CON", "WIS"], "origin_feat": "magic_initiate", "skills": ["stealth", "survival"], "tool": "製圖工具", "starting_gp": 50},
+    "hermit": {"name_zh": "隱士", "ability_options": ["CON", "WIS", "CHA"], "origin_feat": "healer", "skills": ["medicine", "religion"], "tool": "草藥工具", "starting_gp": 50},
+    "merchant": {"name_zh": "商人", "ability_options": ["CON", "INT", "CHA"], "origin_feat": "lucky", "skills": ["animal_handling", "persuasion"], "tool": "領航工具", "starting_gp": 50},
+    "noble": {"name_zh": "貴族", "ability_options": ["STR", "INT", "CHA"], "origin_feat": "skilled", "skills": ["history", "persuasion"], "tool": "自選賭具", "starting_gp": 50},
+    "sage": {"name_zh": "學者", "ability_options": ["CON", "INT", "WIS"], "origin_feat": "magic_initiate", "skills": ["arcana", "history"], "tool": "書法工具", "starting_gp": 50},
+    "sailor": {"name_zh": "水手", "ability_options": ["STR", "DEX", "WIS"], "origin_feat": "tavern_brawler", "skills": ["acrobatics", "perception"], "tool": "領航工具", "starting_gp": 50},
+    "scribe": {"name_zh": "書記官", "ability_options": ["DEX", "INT", "WIS"], "origin_feat": "skilled", "skills": ["investigation", "perception"], "tool": "書法工具", "starting_gp": 50},
+    "soldier": {"name_zh": "士兵", "ability_options": ["STR", "DEX", "CON"], "origin_feat": "savage_attacker", "skills": ["athletics", "intimidation"], "tool": "自選賭具", "starting_gp": 50},
+    "wayfarer": {"name_zh": "流浪者", "ability_options": ["DEX", "WIS", "CHA"], "origin_feat": "lucky", "skills": ["insight", "stealth"], "tool": "盜賊工具", "starting_gp": 50},
+    "custom": {"name_zh": "自訂背景（2024 自由拼裝）", "ability_options": ["STR", "DEX", "CON", "INT", "WIS", "CHA"], "origin_feat": null, "skills": [], "tool": "自選工具", "starting_gp": 50}
+  },
+  "classes": {
+    "barbarian": {"name_zh": "野蠻人", "hit_die": 12, "primary": ["STR"], "saves": ["STR", "CON"], "caster_type": "none", "weapon_masteries_lv1": 2, "unarmored_ac": "DEX+CON", "default_armor": null, "default_weapon": "greataxe", "lv1_features": ["狂暴 (Rage)", "無甲防禦 (10+敏+體)", "武器精通 ×2"]},
+    "bard": {"name_zh": "吟遊詩人", "hit_die": 8, "primary": ["CHA"], "saves": ["DEX", "CHA"], "caster_type": "full", "spell_ability": "CHA", "weapon_masteries_lv1": 0, "unarmored_ac": null, "default_armor": "leather", "default_weapon": "rapier", "lv1_features": ["詩人激勵", "施法 (魅力)"]},
+    "cleric": {"name_zh": "牧師", "hit_die": 8, "primary": ["WIS"], "saves": ["WIS", "CHA"], "caster_type": "full", "spell_ability": "WIS", "weapon_masteries_lv1": 0, "unarmored_ac": null, "default_armor": "chain_shirt", "default_weapon": "mace", "lv1_features": ["神聖職階（保護者／奇術師）", "施法 (感知)"]},
+    "druid": {"name_zh": "德魯伊", "hit_die": 8, "primary": ["WIS"], "saves": ["INT", "WIS"], "caster_type": "full", "spell_ability": "WIS", "weapon_masteries_lv1": 0, "unarmored_ac": null, "default_armor": "leather", "default_weapon": "quarterstaff", "lv1_features": ["原初職階（魔導師／守護者）", "德魯伊語", "施法 (感知)"]},
+    "fighter": {"name_zh": "戰士", "hit_die": 10, "primary": ["STR", "DEX"], "saves": ["STR", "CON"], "caster_type": "none", "weapon_masteries_lv1": 3, "unarmored_ac": null, "default_armor": "chain_mail", "default_weapon": "longsword", "lv1_features": ["戰鬥風格", "回氣 (Second Wind)", "武器精通 ×3"]},
+    "monk": {"name_zh": "武僧", "hit_die": 8, "primary": ["DEX", "WIS"], "saves": ["STR", "DEX"], "caster_type": "none", "weapon_masteries_lv1": 0, "unarmored_ac": "DEX+WIS", "default_armor": null, "default_weapon": "shortsword", "lv1_features": ["武藝 (2024 起步 d6)", "無甲防禦 (10+敏+感)"]},
+    "paladin": {"name_zh": "聖武士", "hit_die": 10, "primary": ["STR", "CHA"], "saves": ["WIS", "CHA"], "caster_type": "half", "spell_ability": "CHA", "weapon_masteries_lv1": 2, "unarmored_ac": null, "default_armor": "chain_mail", "default_weapon": "longsword", "lv1_features": ["聖療 (Lay on Hands，2024 改附贈動作)", "施法 (2024 1 級起步)", "武器精通 ×2"]},
+    "ranger": {"name_zh": "遊俠", "hit_die": 10, "primary": ["DEX", "WIS"], "saves": ["STR", "DEX"], "caster_type": "half", "spell_ability": "WIS", "weapon_masteries_lv1": 2, "unarmored_ac": null, "default_armor": "studded_leather", "default_weapon": "longbow", "lv1_features": ["宿敵 (免費獵人印記)", "施法 (2024 1 級起步)", "武器精通 ×2"]},
+    "rogue": {"name_zh": "遊蕩者", "hit_die": 8, "primary": ["DEX"], "saves": ["DEX", "INT"], "caster_type": "none", "weapon_masteries_lv1": 2, "unarmored_ac": null, "default_armor": "leather", "default_weapon": "shortsword", "lv1_features": ["專精 (Expertise ×2)", "偷襲 (1d6)", "盜賊黑話", "武器精通 ×2"]},
+    "sorcerer": {"name_zh": "術士", "hit_die": 6, "primary": ["CHA"], "saves": ["CON", "CHA"], "caster_type": "full", "spell_ability": "CHA", "weapon_masteries_lv1": 0, "unarmored_ac": null, "default_armor": null, "default_weapon": "dagger", "lv1_features": ["天生術法 (Innate Sorcery，2024 新特性)", "施法 (魅力)"]},
+    "warlock": {"name_zh": "邪術師", "hit_die": 8, "primary": ["CHA"], "saves": ["WIS", "CHA"], "caster_type": "pact", "spell_ability": "CHA", "weapon_masteries_lv1": 0, "unarmored_ac": null, "default_armor": "leather", "default_weapon": "quarterstaff", "lv1_features": ["魔能祈喚 ×1 (2024 1 級起步)", "契約魔法 (短休恢復)"]},
+    "wizard": {"name_zh": "法師", "hit_die": 6, "primary": ["INT"], "saves": ["INT", "WIS"], "caster_type": "full", "spell_ability": "INT", "weapon_masteries_lv1": 0, "unarmored_ac": null, "default_armor": null, "default_weapon": "quarterstaff", "lv1_features": ["奧術恢復", "法術書與儀式施法", "施法 (智力)"]}
+  },
+  "spell_slots_tables": {
+    "full": {
+      "1": {"1": 2},
+      "2": {"1": 3},
+      "3": {"1": 4, "2": 2},
+      "4": {"1": 4, "2": 3},
+      "5": {"1": 4, "2": 3, "3": 2},
+      "6": {"1": 4, "2": 3, "3": 3},
+      "7": {"1": 4, "2": 3, "3": 3, "4": 1},
+      "8": {"1": 4, "2": 3, "3": 3, "4": 2},
+      "9": {"1": 4, "2": 3, "3": 3, "4": 3, "5": 1},
+      "10": {"1": 4, "2": 3, "3": 3, "4": 3, "5": 2},
+      "11": {"1": 4, "2": 3, "3": 3, "4": 3, "5": 2, "6": 1},
+      "12": {"1": 4, "2": 3, "3": 3, "4": 3, "5": 2, "6": 1},
+      "13": {"1": 4, "2": 3, "3": 3, "4": 3, "5": 2, "6": 1, "7": 1},
+      "14": {"1": 4, "2": 3, "3": 3, "4": 3, "5": 2, "6": 1, "7": 1},
+      "15": {"1": 4, "2": 3, "3": 3, "4": 3, "5": 2, "6": 1, "7": 1, "8": 1},
+      "16": {"1": 4, "2": 3, "3": 3, "4": 3, "5": 2, "6": 1, "7": 1, "8": 1},
+      "17": {"1": 4, "2": 3, "3": 3, "4": 3, "5": 2, "6": 1, "7": 1, "8": 1, "9": 1},
+      "18": {"1": 4, "2": 3, "3": 3, "4": 3, "5": 3, "6": 1, "7": 1, "8": 1, "9": 1},
+      "19": {"1": 4, "2": 3, "3": 3, "4": 3, "5": 3, "6": 2, "7": 1, "8": 1, "9": 1},
+      "20": {"1": 4, "2": 3, "3": 3, "4": 3, "5": 3, "6": 2, "7": 2, "8": 1, "9": 1}
+    },
+    "half": {
+      "1": {"1": 2}, "2": {"1": 2}, "3": {"1": 3}, "4": {"1": 3},
+      "5": {"1": 4, "2": 2}, "6": {"1": 4, "2": 2}, "7": {"1": 4, "2": 3}, "8": {"1": 4, "2": 3},
+      "9": {"1": 4, "2": 3, "3": 2}, "10": {"1": 4, "2": 3, "3": 2}, "11": {"1": 4, "2": 3, "3": 3}, "12": {"1": 4, "2": 3, "3": 3},
+      "13": {"1": 4, "2": 3, "3": 3, "4": 1}, "14": {"1": 4, "2": 3, "3": 3, "4": 1}, "15": {"1": 4, "2": 3, "3": 3, "4": 2}, "16": {"1": 4, "2": 3, "3": 3, "4": 2},
+      "17": {"1": 4, "2": 3, "3": 3, "4": 3, "5": 1}, "18": {"1": 4, "2": 3, "3": 3, "4": 3, "5": 1}, "19": {"1": 4, "2": 3, "3": 3, "4": 3, "5": 2}, "20": {"1": 4, "2": 3, "3": 3, "4": 3, "5": 2}
+    },
+    "pact": {
+      "1": {"1": 1}, "2": {"1": 2}, "3": {"2": 2}, "4": {"2": 2},
+      "5": {"3": 2}, "6": {"3": 2}, "7": {"4": 2}, "8": {"4": 2},
+      "9": {"5": 2}, "10": {"5": 2}, "11": {"5": 3}, "12": {"5": 3},
+      "13": {"5": 3}, "14": {"5": 3}, "15": {"5": 3}, "16": {"5": 3},
+      "17": {"5": 4}, "18": {"5": 4}, "19": {"5": 4}, "20": {"5": 4}
+    }
+  },
+  "armors": {
+    "leather": {"name_zh": "皮甲", "category": "light", "base_ac": 11, "dex_cap": null, "weight_lb": 10.0, "heavy_or_medium": false},
+    "studded_leather": {"name_zh": "鑲釘皮甲", "category": "light", "base_ac": 12, "dex_cap": null, "weight_lb": 13.0, "heavy_or_medium": false},
+    "chain_shirt": {"name_zh": "鏈甲衫", "category": "medium", "base_ac": 13, "dex_cap": 2, "weight_lb": 20.0, "heavy_or_medium": true},
+    "scale_mail": {"name_zh": "鱗甲", "category": "medium", "base_ac": 14, "dex_cap": 2, "weight_lb": 45.0, "heavy_or_medium": true},
+    "breastplate": {"name_zh": "胸甲", "category": "medium", "base_ac": 14, "dex_cap": 2, "weight_lb": 20.0, "heavy_or_medium": true},
+    "half_plate": {"name_zh": "半身板甲", "category": "medium", "base_ac": 15, "dex_cap": 2, "weight_lb": 40.0, "heavy_or_medium": true},
+    "chain_mail": {"name_zh": "鏈甲", "category": "heavy", "base_ac": 16, "dex_cap": 0, "weight_lb": 55.0, "heavy_or_medium": true},
+    "splint": {"name_zh": "板條甲", "category": "heavy", "base_ac": 17, "dex_cap": 0, "weight_lb": 60.0, "heavy_or_medium": true},
+    "plate": {"name_zh": "全身板甲", "category": "heavy", "base_ac": 18, "dex_cap": 0, "weight_lb": 65.0, "heavy_or_medium": true}
+  },
+  "weapons": {
+    "dagger": {"name_zh": "匕首", "damage": "1d4", "type": "piercing", "mastery": "nick", "weight_lb": 1.0},
+    "shortsword": {"name_zh": "短劍", "damage": "1d6", "type": "piercing", "mastery": "vex", "weight_lb": 2.0},
+    "rapier": {"name_zh": "細劍", "damage": "1d8", "type": "piercing", "mastery": "vex", "weight_lb": 2.0},
+    "longsword": {"name_zh": "長劍", "damage": "1d8", "type": "slashing", "mastery": "sap", "weight_lb": 3.0},
+    "greatsword": {"name_zh": "巨劍", "damage": "2d6", "type": "slashing", "mastery": "graze", "weight_lb": 6.0},
+    "greataxe": {"name_zh": "巨斧", "damage": "1d12", "type": "slashing", "mastery": "cleave", "weight_lb": 7.0},
+    "mace": {"name_zh": "釘頭錘", "damage": "1d6", "type": "bludgeoning", "mastery": "sap", "weight_lb": 4.0},
+    "warhammer": {"name_zh": "戰錘", "damage": "1d8", "type": "bludgeoning", "mastery": "push", "weight_lb": 5.0},
+    "quarterstaff": {"name_zh": "長棍", "damage": "1d6", "type": "bludgeoning", "mastery": "topple", "weight_lb": 4.0},
+    "longbow": {"name_zh": "長弓", "damage": "1d8", "type": "piercing", "mastery": "slow", "weight_lb": 2.0},
+    "light_crossbow": {"name_zh": "輕弩", "damage": "1d8", "type": "piercing", "mastery": "slow", "weight_lb": 5.0}
+  },
+  "starting_locations": {
+    "waterdeep": {"id": "waterdeep_trade_ward", "region_key": "waterdeep", "name": "深水城・貿易區", "region_name_zh": "深水城", "region_type": "metropolis", "threat": 2, "prosperity": 8, "price_multiplier": 1.0, "env_note": "石板大道馬車絡繹、海風帶著碼頭鹹味與烘焙麥香"},
+    "baldurs_gate": {"id": "baldurs_gate_lower_city", "region_key": "baldurs_gate", "name": "博德之門・下城區", "region_name_zh": "博德之門", "region_type": "metropolis", "threat": 4, "prosperity": 7, "price_multiplier": 1.05, "env_note": "河霧低壓、焰拳巡邏隊鐵靴聲迴盪在狹窄石階間"},
+    "neverwinter": {"id": "neverwinter_protectors_enclave", "region_key": "neverwinter", "name": "無冬城・守護者飛地", "region_name_zh": "無冬城", "region_type": "metropolis", "threat": 3, "prosperity": 7, "price_multiplier": 1.0, "env_note": "溫熱河霧自無冬河升騰、石匠敲打重建城牆的叮噹聲不絕"},
+    "phandalin": {"id": "phandalin_town_square", "region_key": "phandalin", "name": "凡達林・鎮口廣場", "region_name_zh": "凡達林", "region_type": "frontier_town", "threat": 3, "prosperity": 4, "price_multiplier": 1.1, "env_note": "泥土路旁木屋錯落，商棧告示板釘滿褪色羊皮懸賞"},
+    "icewind_dale": {"id": "bryn_shander_gate", "region_key": "icewind_dale", "name": "冰風谷・布林山德城門", "region_name_zh": "十鎮（冰風谷）", "region_type": "frontier_town", "threat": 5, "prosperity": 3, "price_multiplier": 1.25, "env_note": "凜冽北風捲起碎雪，厚木城門燈籠在灰白寒氣裡搖曳"},
+    "luskan": {"id": "luskan_harbor", "region_key": "luskan", "name": "魯斯坎・船帆港", "region_name_zh": "魯斯坎", "region_type": "metropolis", "threat": 5, "prosperity": 5, "price_multiplier": 1.1, "env_note": "海盜旗幟與破舊帆桅林立，陰冷海霧籠罩著黑石碼頭"}
+  }
+}

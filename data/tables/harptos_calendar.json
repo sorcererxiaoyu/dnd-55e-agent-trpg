@@ -1,0 +1,78 @@
+{
+  "calendar_name": "Calendar of Harptos (哈普托斯曆)",
+  "era_mode": "relative_campaign_year",
+  "days_per_month": 30,
+  "shieldmeet_rule": {
+    "description": "盾會日於第 1、5、9… 年（(year - 1) % 4 == 0），緊接於仲夏節之後。",
+    "modulo": 4,
+    "remainder": 1,
+    "after_holiday_id": "midsummer",
+    "holiday": {
+      "id": "shieldmeet",
+      "name_zh": "盾會日",
+      "name_en": "Shieldmeet",
+      "season": "summer"
+    }
+  },
+  "months": [
+    {"index": 1, "formal_zh": "錘月", "common_zh": "深冬", "en": "Hammer", "season": "winter", "after_holiday": {"id": "midwinter", "name_zh": "仲冬節", "name_en": "Midwinter"}},
+    {"index": 2, "formal_zh": "阿圖里亞克月", "common_zh": "寒冬之爪", "en": "Alturiak", "season": "winter", "after_holiday": null},
+    {"index": 3, "formal_zh": "切斯月", "common_zh": "日落之爪", "en": "Ches", "season": "spring", "after_holiday": null},
+    {"index": 4, "formal_zh": "塔薩克月", "common_zh": "風暴之爪", "en": "Tarsakh", "season": "spring", "after_holiday": {"id": "greengrass", "name_zh": "綠草節", "name_en": "Greengrass"}},
+    {"index": 5, "formal_zh": "米爾圖爾月", "common_zh": "融雪月", "en": "Mirtul", "season": "spring", "after_holiday": null},
+    {"index": 6, "formal_zh": "凱松月", "common_zh": "花開之時", "en": "Kythorn", "season": "summer", "after_holiday": null},
+    {"index": 7, "formal_zh": "弗拉姆魯爾月", "common_zh": "夏潮月", "en": "Flamerule", "season": "summer", "after_holiday": {"id": "midsummer", "name_zh": "仲夏節", "name_en": "Midsummer"}},
+    {"index": 8, "formal_zh": "艾利阿西斯月", "common_zh": "高陽月", "en": "Eleasis", "season": "summer", "after_holiday": null},
+    {"index": 9, "formal_zh": "艾萊因特月", "common_zh": "凋零月", "en": "Eleint", "season": "autumn", "after_holiday": {"id": "highharvestide", "name_zh": "豐收節", "name_en": "Highharvestide"}},
+    {"index": 10, "formal_zh": "馬爾佩諾斯月", "common_zh": "落葉月", "en": "Marpenoth", "season": "autumn", "after_holiday": null},
+    {"index": 11, "formal_zh": "烏克塔爾月", "common_zh": "腐朽月", "en": "Uktar", "season": "autumn", "after_holiday": {"id": "feast_of_the_moon", "name_zh": "月宴節", "name_en": "Feast of the Moon"}},
+    {"index": 12, "formal_zh": "耐特爾月", "common_zh": "落日之末", "en": "Nightal", "season": "winter", "after_holiday": null}
+  ],
+  "periods": [
+    {"index": 0, "id": "predawn", "name_zh": "凌晨", "ref_hour": 3, "duration_hours": 3, "light": "dark", "shops_open": false, "max_minor_actions": 5},
+    {"index": 1, "id": "morning", "name_zh": "清晨", "ref_hour": 7, "duration_hours": 4, "light": "bright", "shops_open": true, "max_minor_actions": 5},
+    {"index": 2, "id": "noon", "name_zh": "正午", "ref_hour": 12, "duration_hours": 3, "light": "bright", "shops_open": true, "max_minor_actions": 5},
+    {"index": 3, "id": "afternoon", "name_zh": "午後", "ref_hour": 15, "duration_hours": 3, "light": "bright", "shops_open": true, "max_minor_actions": 5},
+    {"index": 4, "id": "dusk", "name_zh": "黃昏", "ref_hour": 18, "duration_hours": 3, "light": "dim", "shops_open": false, "max_minor_actions": 5},
+    {"index": 5, "id": "night", "name_zh": "深夜", "ref_hour": 22, "duration_hours": 4, "light": "dark", "shops_open": false, "max_minor_actions": 5}
+  ],
+  "weather_states": {
+    "clear": {"name_zh": "晴朗", "extinguish_torches": false, "heavy_obscurement_far": false, "travel_pace_penalty": 0, "caravan_mod": 5},
+    "cloudy": {"name_zh": "多雲微風", "extinguish_torches": false, "heavy_obscurement_far": false, "travel_pace_penalty": 0, "caravan_mod": 0},
+    "fog": {"name_zh": "濃霧瀰漫", "extinguish_torches": false, "heavy_obscurement_far": true, "travel_pace_penalty": 1, "caravan_mod": -10, "travel_interrupt": true},
+    "rain": {"name_zh": "陰雨綿綿", "extinguish_torches": false, "heavy_obscurement_far": false, "travel_pace_penalty": 0, "caravan_mod": -5},
+    "storm": {"name_zh": "狂風暴雨", "extinguish_torches": true, "heavy_obscurement_far": true, "travel_pace_penalty": 1, "caravan_mod": -20, "travel_interrupt": true},
+    "snow": {"name_zh": "飛雪嚴寒", "extinguish_torches": false, "heavy_obscurement_far": false, "travel_pace_penalty": 1, "caravan_mod": -15},
+    "blizzard": {"name_zh": "暴風雪", "extinguish_torches": true, "heavy_obscurement_far": true, "travel_pace_penalty": 2, "caravan_mod": -35, "travel_interrupt": true}
+  },
+  "weather_transitions": {
+    "spring": {
+      "clear": {"clear": 45, "cloudy": 40, "fog": 10, "rain": 5},
+      "cloudy": {"clear": 25, "cloudy": 35, "fog": 15, "rain": 25},
+      "fog": {"clear": 20, "cloudy": 45, "fog": 20, "rain": 15},
+      "rain": {"cloudy": 40, "fog": 10, "rain": 35, "storm": 15},
+      "storm": {"cloudy": 25, "rain": 55, "storm": 20}
+    },
+    "summer": {
+      "clear": {"clear": 60, "cloudy": 30, "fog": 5, "rain": 5},
+      "cloudy": {"clear": 45, "cloudy": 30, "rain": 15, "storm": 10},
+      "fog": {"clear": 50, "cloudy": 40, "fog": 10},
+      "rain": {"clear": 25, "cloudy": 40, "rain": 20, "storm": 15},
+      "storm": {"clear": 15, "cloudy": 45, "rain": 25, "storm": 15}
+    },
+    "autumn": {
+      "clear": {"clear": 35, "cloudy": 40, "fog": 15, "rain": 10},
+      "cloudy": {"clear": 20, "cloudy": 35, "fog": 20, "rain": 25},
+      "fog": {"clear": 15, "cloudy": 35, "fog": 30, "rain": 20},
+      "rain": {"cloudy": 30, "fog": 15, "rain": 35, "storm": 20},
+      "storm": {"cloudy": 20, "rain": 55, "storm": 25}
+    },
+    "winter": {
+      "clear": {"clear": 30, "cloudy": 45, "fog": 10, "snow": 15},
+      "cloudy": {"clear": 15, "cloudy": 35, "fog": 15, "snow": 35},
+      "fog": {"clear": 15, "cloudy": 40, "fog": 25, "snow": 20},
+      "snow": {"cloudy": 30, "snow": 45, "blizzard": 25},
+      "blizzard": {"cloudy": 20, "snow": 55, "blizzard": 25}
+    }
+  }
+}

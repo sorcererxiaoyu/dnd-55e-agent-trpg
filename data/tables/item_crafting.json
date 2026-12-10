@@ -1,0 +1,101 @@
+{
+  "rarities": [
+    {"id": "common", "name_zh": "常見", "rank": 1, "min_pts": 1.0, "max_pts": 8.0, "overclock_cap": 10.0, "max_delta": 2.0, "base_gp": 50, "base_days": 2, "overclock_dc_base": 12, "next_tier_gp": 200},
+    {"id": "uncommon", "name_zh": "非凡", "rank": 2, "min_pts": 9.0, "max_pts": 22.0, "overclock_cap": 27.0, "max_delta": 5.0, "base_gp": 200, "base_days": 4, "overclock_dc_base": 15, "next_tier_gp": 2000},
+    {"id": "rare", "name_zh": "珍稀", "rank": 3, "min_pts": 23.0, "max_pts": 38.0, "overclock_cap": 46.0, "max_delta": 8.0, "base_gp": 2000, "base_days": 17, "overclock_dc_base": 18, "next_tier_gp": 20000},
+    {"id": "very_rare", "name_zh": "極度珍稀", "rank": 4, "min_pts": 39.0, "max_pts": 75.0, "overclock_cap": 87.0, "max_delta": 12.0, "base_gp": 20000, "base_days": 42, "overclock_dc_base": 21, "next_tier_gp": 100000},
+    {"id": "legendary", "name_zh": "傳奇", "rank": 5, "min_pts": 76.0, "max_pts": 108.0, "overclock_cap": 124.9, "max_delta": 16.9, "base_gp": 100000, "base_days": 84, "overclock_dc_base": 24, "next_tier_gp": 300000},
+    {"id": "artifact", "name_zh": "神器（預留獨立欄位）", "rank": 6, "min_pts": 125.0, "max_pts": 9999.0, "overclock_cap": 9999.0, "max_delta": 0.0, "base_gp": null, "base_days": null, "overclock_dc_base": 30, "next_tier_gp": null}
+  ],
+  "nonlinear_anchors": {
+    "spell_attack_attuned": {"1": 3, "2": 7, "3": 13, "4": 24, "5": 40},
+    "spell_save_dc_attuned": {"1": 6, "2": 14, "3": 26, "4": 46, "5": 75},
+    "deflection_ac_attuned": {"1": 10, "2": 20, "3": 34, "4": 58, "5": 92},
+    "all_saves_attuned": {"1": 6, "2": 13, "3": 23},
+    "weapon_unattuned": {"1": 12, "2": 26, "3": 48, "4": 82, "5": 128},
+    "armor_or_shield_unattuned": {"1": 23, "2": 46, "3": 80, "4": 125, "5": 180},
+    "passives": {
+      "hover_fly_40ft_no_conc": 14,
+      "starlight_foresight": 8,
+      "magic_resistance": 11,
+      "elemental_resistance_common": 8,
+      "elemental_resistance_rare": 12,
+      "adamantine_crit_immunity_base": 8
+    }
+  },
+  "compression_tax": {
+    "strong_feature_threshold": 6.0,
+    "second_feature_flat": 4.0,
+    "second_feature_rate": 0.12,
+    "third_plus_flat": 5.0,
+    "third_plus_rate": 0.15
+  },
+  "charge_pool_level_base": {
+    "1": 3, "2": 6, "3": 10, "4": 14, "5": 19, "6": 24, "7": 30, "8": 42, "9": 62
+  },
+  "five_factor": {
+    "base_b_mid": {"0": 2.5, "1": 5.0, "2": 8.5, "3": 14.0, "4": 19.5, "5": 27.0, "6": 36.0, "7": 47.0, "8": 67.5, "9": 117.5},
+    "action_economy": {"action": 1.0, "bonus_or_reaction": 1.3, "passive_free": 1.6},
+    "frequency": {"daily_1": 1.0, "short_rest_or_daily_2_3": 1.7, "per_turn_conditional": 2.2, "at_will_0_1": 3.2, "at_will_2": 4.5, "at_will_3_plus": 7.5},
+    "no_concentration": {"normal": 1.0, "minor_support": 1.35, "major_buff_or_control": 1.8},
+    "condition_discount": {"general": 1.0, "conditional_or_single_school": 0.8, "very_narrow_or_action_conflict": 0.6}
+  },
+  "flaws_and_curses": {
+    "max_count": 2,
+    "max_discount_ratio": 0.30,
+    "catalog": [
+      {"id": "conspicuous_aura", "tier": 1, "name_zh": "高調曝光（潛行劣勢／顯眼魔光）", "deduction": 4, "lowers_floor": 0, "hooks": {"stealth_disadvantage": true}},
+      {"id": "gold_hungry", "tier": 1, "name_zh": "吞金維護（每旬消耗維護費）", "deduction": 5, "lowers_floor": 0, "hooks": {"tenday_upkeep_gp": 100}},
+      {"id": "snarky_sentience", "tier": 1, "name_zh": "嘴賤自我意識（關鍵社交偶爾拆台）", "deduction": 3, "lowers_floor": 0, "hooks": {"sentient_quibble": true}},
+      {"id": "environmental_limit", "tier": 1, "name_zh": "高頻環境或狀態限制", "deduction": 6, "lowers_floor": 0, "hooks": {"conditional_shutdown": true}},
+      {"id": "blood_toll", "tier": 2, "name_zh": "燃血／燒生命骰反噬", "deduction": 10, "lowers_floor": 0, "hooks": {"burn_hit_die_on_use": 1}},
+      {"id": "wild_surge_anomaly", "tier": 2, "name_zh": "啟動觸發狂野魔法或荒誕異常", "deduction": 9, "lowers_floor": 0, "hooks": {"trigger_spark_anomaly": true}},
+      {"id": "guard_break_window", "tier": 2, "name_zh": "破防空窗（開招後至下回合敵人攻擊具優勢）", "deduction": 12, "lowers_floor": 0, "hooks": {"enemies_advantage_until_next_turn": true}},
+      {"id": "overload_lockout", "tier": 2, "name_zh": "過載停機（耗盡後需完整長休且期間失靈）", "deduction": 8, "lowers_floor": 0, "hooks": {"disable_on_empty": true}},
+      {"id": "exhaustion_backlash", "tier": 3, "name_zh": "不可免疫之 2024 力竭反噬（1～2 層）", "deduction": 18, "lowers_floor": 1, "hooks": {"exhaustion_levels": 1, "unpreventable": true}},
+      {"id": "double_attunement_lock", "tier": 3, "name_zh": "雙格同調佔用與死鎖", "deduction": 20, "lowers_floor": 1, "hooks": {"attunement_slots_used": 2, "structural_curse": true}},
+      {"id": "fate_hunted", "tier": 3, "name_zh": "宿命追獵（強制掛入世界時鐘引來強敵追殺）", "deduction": 22, "lowers_floor": 1, "hooks": {"register_world_clock": true, "structural_curse": true}},
+      {"id": "soul_mortgage", "tier": 3, "name_zh": "詭異異化與靈魂抵押（提高復活難度與代價）", "deduction": 25, "lowers_floor": 1, "hooks": {"resurrection_penalty": true, "structural_curse": true}}
+    ]
+  },
+  "scroll_crafting_one_third_days": {
+    "0": {"gp": 15, "days": 1},
+    "1": {"gp": 25, "days": 1},
+    "2": {"gp": 100, "days": 1},
+    "3": {"gp": 150, "days": 2},
+    "4": {"gp": 1000, "days": 4},
+    "5": {"gp": 1500, "days": 9},
+    "6": {"gp": 10000, "days": 14},
+    "7": {"gp": 12500, "days": 17},
+    "8": {"gp": 15000, "days": 20},
+    "9": {"gp": 50000, "days": 40}
+  },
+  "custom_spell_budget": {
+    "damage_tracks_avg": {
+      "1": {"single": 11.0, "aoe": 7.0, "single_dice": "2d10", "aoe_dice": "2d6"},
+      "2": {"single": 16.5, "aoe": 10.5, "single_dice": "3d10", "aoe_dice": "3d6"},
+      "3": {"single": 27.5, "aoe": 21.0, "single_dice": "5d10", "aoe_dice": "6d6"},
+      "4": {"single": 33.0, "aoe": 24.5, "single_dice": "6d10", "aoe_dice": "7d6"},
+      "5": {"single": 38.5, "aoe": 28.0, "single_dice": "7d10", "aoe_dice": "8d6"},
+      "6": {"single": 55.0, "aoe": 38.5, "single_dice": "10d10", "aoe_dice": "11d6"},
+      "7": {"single": 60.5, "aoe": 42.0, "single_dice": "11d10", "aoe_dice": "12d6"},
+      "8": {"single": 66.0, "aoe": 45.5, "single_dice": "12d10", "aoe_dice": "13d6"},
+      "9": {"single": 82.5, "aoe": 56.0, "single_dice": "15d10", "aoe_dice": "16d6"}
+    },
+    "premium_damage_types": ["force", "psychic", "radiant", "necrotic"],
+    "premium_type_multiplier": 0.85,
+    "premium_save_abilities": ["INT", "CHA"],
+    "premium_save_multiplier": 0.90,
+    "attack_or_negates_bonus_multiplier": 1.25,
+    "friendly_fire_safe_multiplier": 0.75,
+    "touch_range_bonus_multiplier": 1.15,
+    "control_tiers": {
+      "none": {"dmg_mult": 1.0, "level_shift": 0.0, "requires_conc": false},
+      "light_1_round": {"dmg_mult": 0.75, "level_shift": 0.5, "requires_conc": false},
+      "medium": {"dmg_mult": 0.55, "level_shift": 1.0, "requires_conc": true},
+      "hard_control": {"dmg_mult": 0.20, "level_shift": 2.0, "requires_conc": true}
+    },
+    "bonus_or_reaction_level_shift": 2.0,
+    "remove_conc_level_shift": 2.5
+  }
+}

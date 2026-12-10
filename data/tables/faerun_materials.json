@@ -1,0 +1,63 @@
+{
+  "materials": [
+    {"id": "alchemical_silver", "name_zh": "煉金白銀", "category": "metal", "unit_value_gp": 100, "weight_lb": 1.0, "occupies_magic_points": false, "effect": "對狼人與特定邪魔穿透物理抗性／免疫", "affinity_tags": ["radiant", "silver", "anti_lycanthrope"]},
+    {"id": "cold_iron", "name_zh": "寒鐵", "category": "metal", "unit_value_gp": 150, "weight_lb": 2.0, "occupies_magic_points": false, "effect": "對精類與惡魔穿透特定抗性", "affinity_tags": ["anti_fey", "anti_fiend", "iron"]},
+    {"id": "mithral", "name_zh": "秘銀", "category": "metal", "unit_value_gp": 500, "weight_lb": 1.0, "occupies_magic_points": false, "effect": "護甲免除力量需求與潛行劣勢、重量減半", "affinity_tags": ["lightweight", "stealth", "air"]},
+    {"id": "adamantine", "name_zh": "精金", "category": "metal", "unit_value_gp": 500, "weight_lb": 3.0, "occupies_magic_points": true, "magic_points_if_high_tier_base": 8, "effect": "護甲免受重擊；武器對物件必定重擊", "affinity_tags": ["earth", "defense", "construct"]},
+    {"id": "star_metal", "name_zh": "星鐵", "category": "metal", "unit_value_gp": 2500, "weight_lb": 2.5, "occupies_magic_points": false, "rarity_key_tier": "very_rare", "effect": "極佳奧術導能與異界防護基底", "affinity_tags": ["arcane", "starlight", "force", "radiant"]},
+    {"id": "netherese_arcanite", "name_zh": "耐色瑞爾秘金", "category": "metal", "unit_value_gp": 8000, "weight_lb": 2.0, "occupies_magic_points": false, "rarity_key_tier": "legendary", "effect": "上古奧術帝國魔網導流合金", "affinity_tags": ["arcane", "evocation", "force", "time"]},
+    {"id": "duskwood", "name_zh": "黃昏木", "category": "wood", "unit_value_gp": 300, "weight_lb": 1.0, "occupies_magic_points": false, "effect": "輕質高韌，適合法杖與長弓", "affinity_tags": ["nature", "shadow", "arcane"]},
+    {"id": "blueleaf_ironwood", "name_zh": "藍葉鐵木", "category": "wood", "unit_value_gp": 600, "weight_lb": 2.0, "occupies_magic_points": false, "effect": "硬若精鋼的非金屬護甲與盾牌材質（德魯伊可用）", "affinity_tags": ["nature", "defense"]},
+    {"id": "salamander_hide", "name_zh": "火蜥蜴鱗皮", "category": "hide", "unit_value_gp": 1200, "weight_lb": 4.0, "occupies_magic_points": false, "effect": "耐高溫火焰親和皮革基底", "affinity_tags": ["fire", "elemental"]},
+    {"id": "displacer_hide", "name_zh": "移位獸皮", "category": "hide", "unit_value_gp": 1500, "weight_lb": 3.0, "occupies_magic_points": false, "effect": "光學折射與幻術斗篷基底", "affinity_tags": ["illusion", "stealth", "defense"]},
+    {"id": "shadowsilk", "name_zh": "幽影蛛絲", "category": "fabric", "unit_value_gp": 2000, "weight_lb": 0.5, "occupies_magic_points": false, "effect": "幽暗地域極輕暗影織物，擅長潛行與暗蝕導能", "affinity_tags": ["shadow", "stealth", "necrotic"]}
+  ],
+  "core_tiers": {
+    "very_rare_key": {"min_cr": 9, "max_cr": 14, "overclock_bonus_min": 2, "overclock_bonus_max": 4, "typical_value_gp": 4000},
+    "legendary_key": {"min_cr": 15, "max_cr": 20, "overclock_bonus_min": 5, "overclock_bonus_max": 8, "typical_value_gp": 18000},
+    "mythic_key": {"min_cr": 21, "max_cr": 30, "overclock_bonus_min": 9, "overclock_bonus_max": 12, "typical_value_gp": 45000}
+  },
+  "harvesting": {
+    "dc_formula": "10 + floor(cr / 2)",
+    "skills_by_creature_type": {
+      "beast": ["nature", "survival"],
+      "dragon": ["nature", "survival", "arcana"],
+      "monstrosity": ["nature", "survival"],
+      "plant": ["nature", "survival"],
+      "elemental": ["arcana"],
+      "aberration": ["arcana"],
+      "construct": ["arcana"],
+      "fiend": ["arcana"],
+      "undead": ["arcana"],
+      "celestial": ["arcana", "religion"]
+    },
+    "precision_organ_alt_skill": "medicine",
+    "organic_decay_hours": {
+      "normal": 48,
+      "extreme_heat": 24,
+      "cold_or_icebox": 168,
+      "gentle_repose": 240
+    }
+  },
+  "workshops": {
+    "tier_1": {"name_zh": "隨身工具與營火", "daily_rent_gp": 0, "max_scroll_level": 3, "max_item_rarity": "common"},
+    "tier_2": {"name_zh": "城鎮正規行會工坊", "daily_rent_gp": 10, "max_scroll_level": 6, "max_item_rarity": "rare"},
+    "tier_3": {"name_zh": "法師塔高階奧術室／秘銀爐", "daily_rent_gp": 50, "max_scroll_level": 9, "max_item_rarity": "very_rare"},
+    "tier_4": {"name_zh": "傳奇鍛爐／魔網節點／頂配法師塔", "daily_rent_gp": 200, "max_scroll_level": 9, "max_item_rarity": "legendary"}
+  },
+  "commissions": {
+    "guild": {
+      "standard_fee_rate": 0.30,
+      "high_fame_fee_rate": 0.15,
+      "rush_fee_extra_rate": 0.50,
+      "town_max_rarity": "rare",
+      "metropolis_max_rarity": "very_rare"
+    },
+    "black_market": {
+      "fee_rate": 0.15,
+      "accepts_tier3_curses": true,
+      "reliability_roll_dc": 12,
+      "catastrophic_scam_dc": 5
+    }
+  }
+}

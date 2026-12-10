@@ -1,0 +1,19 @@
+# === 私人戰役存檔與角色資料（嚴禁外洩至公開發佈版） ===
+state/
+codex/
+logs/
+snapshots/
+data/homebrew/private/
+data/monsters/private/
+assets/portraits/private/
+
+# === 設計室內部開發備忘（公開版以 README.md 為主） ===
+docs/design_roadmap.md
+
+# === 系統與 Python 暫存檔 ===
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+*.tmp
+*.bak

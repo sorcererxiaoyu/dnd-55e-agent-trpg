@@ -1,0 +1,83 @@
+{
+  "terrain_travel": {
+    "road_trade": {
+      "name_zh": "大商道／官道",
+      "base_daily_encounter_chance": 20,
+      "hostile_encounters": [
+        "偽裝成斷軸貨車的蒙面劫匪埋伏（人數 4–6，含遠程弩手）",
+        "被腐化德魯伊驅使的飢餓座狼群沿商道尾隨",
+        "打著地方領主旗號強收過路費的偽衛隊傭兵",
+        "散塔林會外圍黑市走私隊與敵對派系正在林邊交火"
+      ],
+      "landmarks_and_discoveries": [
+        "路旁傾覆的商隊馬車，護衛負傷求援且車廂貼有行會封蠟",
+        "迎面而來的長途馬車隊，領隊願意交換鄰城物價與最新路況",
+        "半埋在青苔裡的上古界碑，刻有模糊的遠古地城方向指引",
+        "路邊小型茶水驛亭，聚集著躲雨的吟遊詩人與落魄傭兵"
+      ]
+    },
+    "forest_wild": {
+      "name_zh": "原始密林",
+      "base_daily_encounter_chance": 35,
+      "hostile_encounters": [
+        "樹冠高處伏擊的巨蜘蛛與裂網捕獵群",
+        "地盤意識極強的梟熊母獸護崽衝鋒",
+        "手持骨弓的狂熱地精／熊地精偵查小隊",
+        "林霧中飄出的鬼火誘使旅人偏離小徑走向泥潭"
+      ],
+      "landmarks_and_discoveries": [
+        "長滿發光菌類的古老精靈廢墟祭壇",
+        "被遺棄的獵人木屋，牆上釘著一張標記怪物巢穴的炭筆地圖",
+        "受傷的翡翠會巡林客正試圖包紮傷口並傳遞緊急訊號"
+      ]
+    },
+    "mountain_pass": {
+      "name_zh": "山嶺隘口",
+      "base_daily_encounter_chance": 35,
+      "hostile_encounters": [
+        "盤踞崖壁的鷹身女妖藉山風歌聲引誘隊伍墜崖",
+        "封鎖窄橋的食人魔兄弟與馴養恐狼",
+        "受雪崩驚擾而下山覓食的雙足飛龍"
+      ],
+      "landmarks_and_discoveries": [
+        "坍塌一半的矮人舊礦道入口，裡頭傳來微弱的敲擊迴音",
+        "山崖避風洞窟裡殘留的焦黑營火與一面破損派系徽旗"
+      ]
+    },
+    "sea_coast": {
+      "name_zh": "劍灣海路／沿岸",
+      "base_daily_encounter_chance": 30,
+      "hostile_encounters": [
+        "借霧貼近的魯斯坎海盜快船試圖登船接舷",
+        "夜半攀上船舷的魚人（沙華魚人）突襲隊",
+        "海面下浮現的青銅色背鰭與緊隨船尾的巨型海怪"
+      ],
+      "landmarks_and_discoveries": [
+        "無風漂流的幽靈空船，甲板整齊卻不見半名水手",
+        "礁石上閃爍求救訊號燈的遇難商船倖存者"
+      ]
+    }
+  },
+  "contract_leads": {
+    "frontier_town": [
+      {"source": "鎮長大廳木告示板", "title": "北郊廢磨坊夜間牲畜失蹤案", "reward_gp": 120, "threat_min": 1},
+      {"source": "商棧求助紙條", "title": "護送兩車鐵錠與麥酒前往鄰鎮", "reward_gp": 150, "threat_min": 0},
+      {"source": "農民登門求助", "title": "田邊古井深夜傳出低語與寒氣", "reward_gp": 80, "threat_min": 1}
+    ],
+    "metropolis": [
+      {"source": "城邦衛隊官方通緝令", "title": "緝拿碼頭區連環倉庫縱火犯", "reward_gp": 400, "threat_min": 2},
+      {"source": "街頭小報《深水城號角報》風聲", "title": "下水道失蹤探勘隊與詭異符文鐵箱", "reward_gp": 350, "threat_min": 1},
+      {"source": "行會與中間人私下委託", "title": "追回被劫走的煉金材料清單與樣本", "reward_gp": 500, "threat_min": 2},
+      {"source": "神殿與貴族密函", "title": "查明城外家族墓園守墓人失聯真相", "reward_gp": 450, "threat_min": 1}
+    ]
+  },
+  "teleport_d100_table": {
+    "permanent_circle": {"on_target": [1, 100]},
+    "associated_object": {"on_target": [1, 100]},
+    "very_familiar": {"mishap": [1, 5], "similar_area": [6, 13], "off_target": [14, 24], "on_target": [25, 100]},
+    "seen_casually": {"mishap": [1, 33], "similar_area": [34, 43], "off_target": [44, 53], "on_target": [54, 100]},
+    "viewed_once": {"mishap": [1, 43], "similar_area": [44, 53], "off_target": [54, 73], "on_target": [74, 100]},
+    "description": {"mishap": [1, 43], "similar_area": [44, 53], "off_target": [54, 73], "on_target": [74, 100]},
+    "false_destination": {"mishap": [1, 50], "similar_area": [51, 100]}
+  }
+}

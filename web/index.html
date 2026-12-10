@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>費倫戰術與狀態面板｜D&amp;D 5.5e Read-Only HUD</title>
+<style>
+  :root {
+    --bg: #0f131a;
+    --panel: #171d27;
+    --panel-alt: #1f2735;
+    --border: #2c374b;
+    --gold: #d9b15f;
+    --gold-dim: #9c7d3c;
+    --text: #e6ebf2;
+    --muted: #93a1b7;
+    --pc: #e3b341;
+    --ally: #3fb97a;
+    --enemy: #e05a5a;
+    --warn: #e6953e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; overflow: hidden;
+  }
+  header {
+    background: linear-gradient(90deg, #151b26, #1c2433);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .time-banner { font-size: 14px; font-weight: 600; color: var(--gold); letter-spacing: 0.3px; }
+  .sync-pill { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ally); box-shadow: 0 0 8px var(--ally); }
+  .dot.err { background: var(--enemy); box-shadow: 0 0 8px var(--enemy); }
+
+  .init-bar {
+    background: #131822; border-bottom: 1px solid var(--border); padding: 8px 14px;
+    display: flex; align-items: center; gap: 8px; overflow-x: auto; min-height: 58px;
+  }
+  .init-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 10px; min-width: 155px; display: flex; flex-direction: column; gap: 2px; flex-shrink: 0;
+  }
+  .init-card.active { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 0 12px rgba(217,177,95,0.25); }
+  .init-card.dead { opacity: 0.45; }
+  .init-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; }
+  .init-sub { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; }
+  .badge { padding: 1px 6px; border-radius: 99px; font-size: 10px; font-weight: 700; }
+  .b-ok { background: rgba(63,185,122,0.18); color: #6be2a3; }
+  .b-light { background: rgba(227,179,65,0.18); color: #f1cb69; }
+  .b-heavy { background: rgba(230,149,62,0.22); color: #f6ad55; }
+  .b-crit { background: rgba(224,90,90,0.25); color: #ff8080; }
+
+  main { flex: 1; display: grid; grid-template-columns: 1fr 410px; min-height: 0; }
+  @media (max-width: 980px) { main { grid-template-columns: 1fr; grid-template-rows: 1fr 45vh; } }
+
+  .board-pane { display: flex; flex-direction: column; padding: 12px; min-height: 0; position: relative; }
+  .board-toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 8px; font-size: 12px; color: var(--muted);
+  }
+  .board-toolbar select, .board-toolbar button {
+    background: var(--panel-alt); color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: 4px 8px; font-size: 12px; cursor: pointer;
+  }
+  .ruler-readout { color: var(--gold); font-weight: 700; }
+
+  .grid-wrap {
+    flex: 1; background: #0c1017; border: 1px solid var(--border); border-radius: 10px;
+    overflow: auto; display: flex; align-items: center; justify-content: center; position: relative; padding: 14px;
+  }
+  .grid-stage { position: relative; display: inline-block; }
+  .tactical-grid { display: grid; gap: 1px; background: #232d3f; border: 1px solid #32405a; }
+  .cell {
+    width: 46px; height: 46px; background: #141a24; position: relative; cursor: crosshair;
+    display: flex; align-items: center; justify-content: center; user-select: none;
+  }
+  .cell:hover { outline: 1px solid var(--gold); z-index: 2; }
+  .cell.c-half { background: #1f2b36; background-image: repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(147,161,183,0.12) 5px, rgba(147,161,183,0.12) 8px); }
+  .cell.c-34 { background: #283444; box-shadow: inset 0 0 0 2px #586c8a; }
+  .cell.c-full { background: #313b4b; box-shadow: inset 0 0 0 2px #8a9bb5; }
+  .cell.c-diff { background: #1e231c; }
+  .cell.c-fog { background: #07090d !important; opacity: 0.92; }
+  .cell.ruler-a { outline: 2px solid var(--gold); z-index: 3; }
+  .cell-coord { position: absolute; top: 2px; left: 3px; font-size: 9px; color: rgba(147,161,183,0.38); pointer-events: none; }
+
+  .token {
+    width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800; color: #0b0f14; position: relative; z-index: 4;
+    border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.6); overflow: hidden;
+  }
+  .token.pc { background: var(--pc); border-color: #fff3c4; }
+  .token.ally { background: var(--ally); border-color: #c8f7df; }
+  .token.enemy { background: var(--enemy); border-color: #ffd0d0; color: #fff; }
+  .token.turn-now { box-shadow: 0 0 0 3px var(--gold), 0 0 12px var(--gold); }
+  .token img { width: 100%; height: 100%; object-fit: cover; }
+  .z-tag {
+    position: absolute; top: -5px; right: -5px; background: #2d72d2; color: #fff;
+    font-size: 9px; font-weight: 700; padding: 0 4px; border-radius: 6px; z-index: 6;
+  }
+  .hp-mini {
+    position: absolute; bottom: 2px; left: 4px; right: 4px; height: 4px; background: #262e3d; border-radius: 2px; overflow: hidden; z-index: 5;
+  }
+  .hp-mini > i { display: block; height: 100%; background: var(--ally); }
+  .hp-mini.enemy > i { background: var(--enemy); }
+  #ruler-svg { position: absolute; inset: 0; pointer-events: none; z-index: 7; }
+
+  .standby { text-align: center; max-width: 420px; color: var(--muted); line-height: 1.7; }
+  .standby h2 { color: var(--gold); margin: 0 0 8px; font-size: 18px; }
+
+  .side-pane { border-left: 1px solid var(--border); background: var(--panel); display: flex; flex-direction: column; min-height: 0; }
+  .tabs { display: flex; border-bottom: 1px solid var(--border); background: #131822; }
+  .tab-btn {
+    flex: 1; padding: 10px 6px; background: transparent; border: none; color: var(--muted);
+    font-size: 12px; font-weight: 700; cursor: pointer; border-bottom: 2px solid transparent;
+  }
+  .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); background: var(--panel); }
+  .tab-body { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+
+  .card { background: var(--panel-alt); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+  .card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .avatar {
+    width: 40px; height: 40px; border-radius: 50%; background: #273245; border: 2px solid var(--gold-dim);
+    display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; overflow: hidden; flex-shrink: 0;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .stat-row { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; margin-top: 4px; color: var(--muted); }
+  .pill { background: #131924; border: 1px solid var(--border); border-radius: 6px; padding: 2px 7px; color: var(--text); }
+
+  .hd-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; margin-top: 6px; }
+  .hd-slot {
+    font-size: 10px; text-align: center; padding: 3px 0; border-radius: 4px;
+    background: #141a24; border: 1px solid #2f3b52; color: var(--muted);
+  }
+  .hd-slot.origin { border-color: var(--gold); color: var(--gold); font-weight: 700; }
+  .hd-slot.filled { background: #203247; color: #cde2ff; }
+
+  .enc-bar { height: 8px; background: #11161f; border-radius: 99px; overflow: hidden; margin: 6px 0 4px; border: 1px solid var(--border); }
+  .enc-fill { height: 100%; background: var(--ally); transition: width 0.25s; }
+  .enc-fill.warn { background: var(--warn); }
+  .enc-fill.danger { background: var(--enemy); }
+
+  .inv-list { margin: 6px 0 0; padding-left: 16px; font-size: 12px; line-height: 1.6; color: #cfd8e6; }
+  .log-box { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; line-height: 1.55; white-space: pre-wrap; color: #c7d2e4; }
+  .codex-item {
+    width: 100%; text-align: left; background: #141a24; color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: 7px 10px; margin-bottom: 6px; cursor: pointer; font-size: 12px;
+  }
+  .codex-item:hover { border-color: var(--gold); }
+  .codex-content { font-size: 12px; line-height: 1.65; white-space: pre-wrap; background: #11161f; padding: 10px; border-radius: 6px; border: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<header>
+  <div class="time-banner" id="time-banner">載入費倫世界狀態中...</div>
+  <div class="sync-pill"><span class="dot" id="sync-dot"></span><span id="sync-text">唯讀面板 0.5s 同步</span></div>
+</header>
+
+<div class="init-bar" id="init-bar">
+  <span style="font-size:12px;color:var(--muted);">先攻條：目前非戰鬥狀態</span>
+</div>
+
+<main>
+  <section class="board-pane">
+    <div class="board-toolbar">
+      <div>
+        <span>5-10-5 3D 測距尺（點擊起點與終點）：</span>
+        <span class="ruler-readout" id="ruler-out">未選取</span>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <label>目標高度 Z：</label>
+        <select id="ruler-z">
+          <option value="0">0 呎（地面）</option>
+          <option value="1">+5 呎</option>
+          <option value="2">+10 呎</option>
+          <option value="3">+15 呎</option>
+          <option value="4">+20 呎</option>
+          <option value="6">+30 呎</option>
+          <option value="10">+50 呎</option>
+        </select>
+        <button id="clear-ruler">清除測距</button>
+      </div>
+    </div>
+    <div class="grid-wrap" id="grid-wrap">
+      <div class="standby">
+        <h2>目前非戰鬥狀態</h2>
+        <div>所有實際操作請於終端機 CLI 對話中進行。<br />遇敵開戰後，此處將於 0.5 秒內自動刷新彩色真 Z 軸戰棋盤、戰爭迷霧、敵我血量與先攻順序。</div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side-pane">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="party">隊伍</button>
+      <button class="tab-btn" data-tab="enemies">敵方明牌</button>
+      <button class="tab-btn" data-tab="gear">背包/法術</button>
+      <button class="tab-btn" data-tab="log">戰誌</button>
+      <button class="tab-btn" data-tab="codex">圖鑑</button>
+    </div>
+    <div class="tab-body" id="tab-body"></div>
+  </aside>
+</main>
+
+<script>
+let latestState = null;
+let currentTab = 'party';
+let rulerStart = null;
+let rulerEnd = null;
+let selectedCodex = null;
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function woundBadgeClass(tier) {
+  if (tier === '完好') return 'b-ok';
+  if (tier === '輕傷') return 'b-light';
+  if (tier === '重傷') return 'b-heavy';
+  return 'b-crit';
+}
+
+function dist5105(p1, p2) {
+  const arr = [Math.abs(p1.x - p2.x), Math.abs(p1.y - p2.y), Math.abs(p1.z - p2.z)].sort((a,b) => b - a);
+  return 5 * (arr[0] + Math.floor(arr[1] / 2) + Math.floor(arr[2] / 2));
+}
+
+function updateRulerReadout() {
+  const out = document.getElementById('ruler-out');
+  if (!rulerStart) { out.textContent = '未選取'; drawRulerSvg(); return; }
+  if (!rulerEnd) {
+    out.textContent = `起點 (${rulerStart.x},${rulerStart.y},Z=${rulerStart.z*5}ft) → 請點終點`;
+    drawRulerSvg(); return;
+  }
+  const d = dist5105(rulerStart, rulerEnd);
+  out.textContent = `(${rulerStart.x},${rulerStart.y},Z=${rulerStart.z*5}ft) → (${rulerEnd.x},${rulerEnd.y},Z=${rulerEnd.z*5}ft) ＝ ${d} 呎`;
+  drawRulerSvg();
+}
+
+function drawRulerSvg() {
+  const svg = document.getElementById('ruler-svg');
+  if (!svg) return;
+  if (!rulerStart || !rulerEnd) { svg.innerHTML = ''; return; }
+  const step = 47;
+  const x1 = rulerStart.x * step + 23, y1 = rulerStart.y * step + 23;
+  const x2 = rulerEnd.x * step + 23, y2 = rulerEnd.y * step + 23;
+  svg.innerHTML = `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#d9b15f" stroke-width="2.5" stroke-dasharray="6,4" />
+    <circle cx="${x1}" cy="${y1}" r="4" fill="#d9b15f" /><circle cx="${x2}" cy="${y2}" r="4" fill="#3fb97a" />`;
+}
+
+function renderInitBar(combat) {
+  const bar = document.getElementById('init-bar');
+  if (!combat || !combat.active || !combat.units.length) {
+    bar.innerHTML = '<span style="font-size:12px;color:var(--muted);">先攻條：目前非戰鬥狀態（CLI 遇敵開戰後自動同步）</span>';
+    return;
+  }
+  bar.innerHTML = `<div style="font-size:12px;font-weight:700;color:var(--gold);padding-right:6px;flex-shrink:0;">第 ${combat.round} 輪</div>` +
+    combat.units.map(u => {
+      const isCur = u.id === combat.current_unit_id;
+      const zTxt = u.z > 0 ? ` 飛+${u.z*5}ft` : '';
+      const conc = u.concentration ? ` 專:${esc(u.concentration)}` : '';
+      return `<div class="init-card ${isCur ? 'active' : ''} ${u.alive ? '' : 'dead'}">
+        <div class="init-top"><span>${esc(u.symbol)} ${esc(u.name)}</span><span class="badge ${woundBadgeClass(u.wound_tier)}">${esc(u.wound_tier)}</span></div>
+        <div class="init-sub"><span>HP ${u.hp}/${u.hp_max}${u.temp_hp ? '+'+u.temp_hp : ''}｜AC ${u.ac}</span><span>先攻 ${u.initiative}${zTxt}</span></div>
+        ${conc || (u.conditions && u.conditions.length) ? `<div class="init-sub" style="color:var(--warn)">${esc(conc)} ${esc((u.conditions||[]).join(' '))}</div>` : ''}
+      </div>`;
+    }).join('');
+}
+
+function renderBoard(combat) {
+  const wrap = document.getElementById('grid-wrap');
+  if (!combat || !combat.active) {
+    wrap.innerHTML = `<div class="standby"><h2>目前非戰鬥狀態</h2><div>所有實際操作請於終端機 CLI 對話中進行。<br />遇敵開戰後，此處將於 0.5 秒內自動刷新彩色真 Z 軸戰棋盤、戰爭迷霧、敵我血量與先攻順序。</div></div>`;
+    return;
+  }
+  const w = combat.grid?.width || 12, h = combat.grid?.height || 12;
+  const cellMap = {};
+  (combat.grid?.cells || []).forEach(c => { cellMap[`${c.x},${c.y}`] = c; });
+  const fogSet = new Set((combat.grid?.fog_zones || []).map(f => `${f.x},${f.y}`));
+  const unitMap = {};
+  (combat.units || []).forEach(u => {
+    if (!u.alive) return;
+    const k = `${u.x},${u.y}`;
+    (unitMap[k] = unitMap[k] || []).push(u);
+  });
+
+  let html = `<div class="grid-stage"><div class="tactical-grid" style="grid-template-columns:repeat(${w},46px)">`;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const k = `${x},${y}`;
+      const c = cellMap[k] || {};
+      const cls = ['cell'];
+      if (c.cover === 'half') cls.push('c-half');
+      if (c.cover === 'three_quarters') cls.push('c-34');
+      if (c.cover === 'full') cls.push('c-full');
+      if (c.difficult) cls.push('c-diff');
+      if (fogSet.has(k)) cls.push('c-fog');
+      if (rulerStart && rulerStart.x === x && rulerStart.y === y) cls.push('ruler-a');
+
+      let inner = `<span class="cell-coord">${x},${y}</span>`;
+      const uList = unitMap[k] || [];
+      if (uList.length && !fogSet.has(k)) {
+        const top = uList.slice().sort((a,b) => b.z - a.z)[0];
+        const pct = Math.max(0, Math.min(100, Math.round((top.hp / Math.max(1, top.hp_max)) * 100)));
+        const turnCls = top.id === combat.current_unit_id ? 'turn-now' : '';
+        const imgTag = top.portrait ? `<img src="/assets/${esc(top.portrait)}" alt="${esc(top.name)}" />` : esc(top.code || top.name.slice(0,2));
+        inner += `<div class="token ${esc(top.side)} ${turnCls}" title="${esc(top.name)} HP ${top.hp}/${top.hp_max} Z=+${top.z*5}ft">${imgTag}</div>`;
+        if (top.z > 0) inner += `<span class="z-tag">+${top.z*5}ft</span>`;
+        inner += `<div class="hp-mini ${esc(top.side)}"><i style="width:${pct}%"></i></div>`;
+      }
+      html += `<div class="${cls.join(' ')}" data-x="${x}" data-y="${y}">${inner}</div>`;
+    }
+  }
+  html += `</div><svg id="ruler-svg" width="${w*47}" height="${h*47}"></svg></div>`;
+  wrap.innerHTML = html;
+
+  wrap.querySelectorAll('.cell').forEach(el => {
+    el.addEventListener('click', () => {
+      const x = Number(el.dataset.x), y = Number(el.dataset.y);
+      const unitsHere = unitMap[`${x},${y}`] || [];
+      const zSel = Number(document.getElementById('ruler-z').value);
+      const z = unitsHere.length ? unitsHere[0].z : zSel;
+      if (!rulerStart || rulerEnd) { rulerStart = {x, y, z}; rulerEnd = null; }
+      else { rulerEnd = {x, y, z}; }
+      renderBoard(latestState?.combat);
+      updateRulerReadout();
+    });
+  });
+  drawRulerSvg();
+}
+
+function renderSideTab() {
+  const body = document.getElementById('tab-body');
+  if (!latestState) return;
+  const members = latestState.party?.members || [];
+
+  if (currentTab === 'party') {
+    body.innerHTML = members.length ? members.map(m => {
+      const hd = m.hit_dice_20 || {};
+      const originDie = hd.origin_max_die || 'd8';
+      const growth = hd.growth_dice || [];
+      let slotsHtml = `<div class="hd-slot origin" title="出身滿骰槽">${esc(originDie)}★</div>`;
+      for (let i = 0; i < 19; i++) {
+        slotsHtml += growth[i]
+          ? `<div class="hd-slot filled">${esc(growth[i])}</div>`
+          : `<div class="hd-slot">·</div>`;
+      }
+      const clsStr = (m.classes || []).map(c => `${c.name} ${c.level}`).join(' / ') || `Lv.${m.total_level}`;
+      const avatarHtml = m.portrait ? `<img src="/assets/${esc(m.portrait)}" alt="${esc(m.name)}" />` : esc(m.symbol || '◆');
+      return `<div class="card">
+        <div class="card-head">
+          <div class="avatar">${avatarHtml}</div>
+          <div style="flex:1">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>${esc(m.name)}</strong>
+              <span class="badge ${woundBadgeClass(m.wound_tier)}">${esc(m.wound_tier)}</span>
+            </div>
+            <div style="font-size:11px;color:var(--muted)">${esc(clsStr)}｜XP ${m.xp}｜${m.present ? '在場' : '不在場'}</div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <span class="pill">HP ${m.hp}/${m.hp_max}${m.temp_hp ? ' (+'+m.temp_hp+')' : ''}</span>
+          <span class="pill">AC ${m.ac}</span>
+          <span class="pill">速 ${m.speed_ft}ft</span>
+          <span class="pill">力竭 ${m.exhaustion}/6</span>
+          <span class="pill">專注 ${esc(m.concentration || '無')}</span>
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px;">20 槽生命骰（剩餘可用 ${hd.available_count ?? m.total_level}）</div>
+        <div class="hd-grid">${slotsHtml}</div>
+      </div>`;
+    }).join('') : '<div class="card">尚未載入隊伍資料。</div>';
+  } else if (currentTab === 'gear') {
+    body.innerHTML = members.map(m => {
+      const enc = m.encumbrance || {carried_lb:0, thresholds_lb:{encumbered:50, heavily_encumbered:100, max_carry:150}, tier:'正常負重'};
+      const pct = Math.min(100, Math.round((enc.carried_lb / Math.max(1, enc.thresholds_lb.max_carry)) * 100));
+      const fillCls = enc.carried_lb > enc.thresholds_lb.heavily_encumbered ? 'danger' : (enc.carried_lb > enc.thresholds_lb.encumbered ? 'warn' : '');
+      const coins = m.coins || {};
+      const slots = Object.entries(m.spell_slots || {}).map(([lv, v]) => `<span class="pill">${lv}環 ${v.current}/${v.max}</span>`).join('');
+      const inv = (m.inventory || []).map(it => `<li>${esc(it.name)} ×${it.qty} (${it.weight_lb} lb)${it.attuned ? ' [同調]' : ''}${it.stolen ? ' [贓物]' : ''}</li>`).join('');
+      return `<div class="card">
+        <strong>${esc(m.symbol)} ${esc(m.name)}</strong>
+        <div class="stat-row">
+          <span class="pill">${coins.pp||0} PP / ${coins.gp||0} GP / ${coins.sp||0} SP / ${coins.cp||0} CP</span>
+          <span class="pill">同調 ${(m.inventory||[]).filter(i=>i.attuned).length}/${m.attunement_max||3}</span>
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:6px;">變體負重：${enc.carried_lb} / ${enc.thresholds_lb.max_carry} lb（${esc(enc.tier)}）${enc.pack_dropped ? ' [已棄包]' : ''}</div>
+        <div class="enc-bar"><div class="enc-fill ${fillCls}" style="width:${pct}%"></div></div>
+        ${slots ? `<div class="stat-row" style="margin-top:6px;">${slots}</div>` : ''}
+        <ul class="inv-list">${inv || '<li>空</li>'}</ul>
+      </div>`;
+    }).join('');
+  } else if (currentTab === 'enemies') {
+    const enemies = (latestState.combat?.units || []).filter(u => u.side === 'enemy');
+    body.innerHTML = enemies.length ? enemies.map(e => {
+      const lr = e.legendary_resistances;
+      const la = e.legendary_actions;
+      const sc = e.spellcasting;
+      const slots = sc && sc.slots ? Object.entries(sc.slots).map(([lv, v]) => `<span class="pill">${lv}環 ${v.current}/${v.max}</span>`).join('') : '';
+      const eq = (e.equipment || []).map(it => `<span class="pill">${esc(it.name)}${it.charges_max != null ? ` (${it.charges_current}/${it.charges_max})` : ''}</span>`).join('');
+      const defTags = [
+        ...(e.vulnerabilities||[]).map(x => `易傷:${x}`),
+        ...(e.resistances||[]).map(x => `抗:${x}`),
+        ...(e.immunities||[]).map(x => `免:${x}`),
+      ];
+      return `<div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>◆ ${esc(e.name)} ${e.en_name ? '('+esc(e.en_name)+')' : ''}</strong>
+          <span class="badge ${woundBadgeClass(e.wound_tier)}">${esc(e.wound_tier)}</span>
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px;">${e.cr != null ? 'CR '+esc(e.cr)+'｜' : ''}${esc(e.source_basis || '')}</div>
+        <div class="stat-row">
+          <span class="pill">HP ${e.hp}/${e.hp_max}</span>
+          <span class="pill">AC ${e.ac}${e.ac_source ? ' ('+esc(e.ac_source)+')' : ''}</span>
+          ${lr ? `<span class="pill" style="border-color:var(--gold)">傳奇抗性 ${lr.current}/${lr.max}</span>` : ''}
+          ${la ? `<span class="pill" style="border-color:var(--warn)">傳奇動作 ${la.current}/${la.max}</span>` : ''}
+        </div>
+        ${defTags.length ? `<div class="stat-row">${defTags.map(t => `<span class="pill">${esc(t)}</span>`).join('')}</div>` : ''}
+        ${eq ? `<div class="stat-row">${eq}</div>` : ''}
+        ${slots ? `<div class="stat-row">${slots}</div>` : ''}
+      </div>`;
+    }).join('') : '<div class="card">目前戰場上沒有已現身的敵方單位。</div>';
+  } else if (currentTab === 'log') {
+    const lines = (latestState.combat?.log?.length ? latestState.combat.log : latestState.combat_log_tail) || [];
+    body.innerHTML = `<div class="card log-box">${esc(lines.join('\n') || '尚無戰鬥紀錄。')}</div>`;
+  } else if (currentTab === 'codex') {
+    const files = latestState.codex_files || [];
+    let html = files.length ? files.map(f => `<button class="codex-item" data-file="${esc(f)}">${esc(f)}</button>`).join('') : '<div class="card">尚無公開 Codex 檔案。</div>';
+    if (selectedCodex) {
+      html += `<div class="codex-content"><strong>${esc(selectedCodex.file)}</strong>\n\n${esc(selectedCodex.content)}</div>`;
+    }
+    body.innerHTML = html;
+    body.querySelectorAll('.codex-item').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const res = await fetch(`/api/codex?file=${encodeURIComponent(btn.dataset.file)}`);
+        if (res.ok) { selectedCodex = await res.json(); renderSideTab(); }
+      });
+    });
+  }
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentTab = btn.dataset.tab;
+    renderSideTab();
+  });
+});
+document.getElementById('clear-ruler').addEventListener('click', () => {
+  rulerStart = null; rulerEnd = null; renderBoard(latestState?.combat); updateRulerReadout();
+});
+
+let lastDigest = '';
+async function poll() {
+  try {
+    const res = await fetch('/api/state', {cache: 'no-store'});
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const digest = JSON.stringify(data);
+    document.getElementById('sync-dot').classList.remove('err');
+    document.getElementById('sync-text').textContent = '唯讀面板 0.5s 同步中';
+    if (digest !== lastDigest) {
+      lastDigest = digest;
+      latestState = data;
+      document.getElementById('time-banner').textContent = data.party?.time_header || '費倫冒險（尚未初始化世界）';
+      renderInitBar(data.combat);
+      renderBoard(data.combat);
+      renderSideTab();
+    }
+  } catch (e) {
+    document.getElementById('sync-dot').classList.add('err');
+    document.getElementById('sync-text').textContent = '連線中斷（重試中）';
+  }
+}
+poll();
+setInterval(poll, 500);
+</script>
+</body>
+</html>
